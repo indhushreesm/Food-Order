@@ -53,7 +53,7 @@ const MenuTable = () => {
                 <table>
                     <thead>
                         <tr>
-                            <th>Name</th>
+                            <th>Names</th>
                             <th>Category</th>
                             <th>Price</th>
                             <th>Action</th>
@@ -62,6 +62,10 @@ const MenuTable = () => {
                     <tbody>
                         {filteredItems.map((item) => (
                             <tr key={item.id}>
+                                <td style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                                            {item.image_url && <img src={item.image_url} style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />}
+                                            {item.name}
+                                </td>
                                 <td>{item.name}</td>
                                 <td>{item.category}</td>
                                 <td style={{ fontWeight: 'bold' }}>₹{item.price}</td>
